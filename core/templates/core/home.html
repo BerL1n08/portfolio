@@ -1,0 +1,159 @@
+{% extends "core/base.html" %}{% load static %}
+{% block title %}{{ owner.name }}{% endblock %}
+{% block content %}
+<section class="home">
+  <div class="home-left">
+    <p class="label a" style="--i:0"><i class="sq"></i><span data-i18n="home.label">Full-Stack dasturchi</span></p>
+    <h1 class="mega">
+      <span class="ln a" style="--i:1" data-i18n="home.l1" data-scramble>KOD</span>
+      <span class="ln lime a" style="--i:2" data-i18n="home.l2" data-scramble>CHEGARASIZ</span>
+      <span class="ln a" style="--i:3" data-i18n="home.l3" data-scramble>IMKONIYAT</span>
+      <svg class="slashes a" style="--i:2" viewBox="0 0 60 40"><path d="M10 38 28 2M24 38 42 2M38 38 56 2"/></svg>
+    </h1>
+    <p class="lead a" style="--i:4" data-i18n-html="home.lead">Men <b>tez</b>, <b>ishonchli</b> va <b>kelajakka tayyor</b> veb-ilovalar va Telegram botlar yarataman.</p>
+    <div class="actions a" style="--i:5">
+      <a href="{% url 'projects' %}" class="btn btn-lime"><span data-i18n="home.btn1">Ishlarimni ko'rish</span><i>→</i></a>
+      <a href="{% url 'contact' %}" class="btn btn-line"><span data-i18n="home.btn2">Bog'lanish</span></a>
+    </div>
+    <div class="badge-ring a" style="--i:6" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs><path id="ring" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+        <text><textPath href="#ring">PYTHON • DJANGO • JAVASCRIPT • TELEGRAM BOTS • </textPath></text>
+      </svg>
+      <span class="badge-core">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="home-right a" style="--i:2">
+    <div class="halo"></div>
+    <div class="halo-ring"></div>
+    <div class="photo">
+      <img src="{% static 'core/img/photo.png' %}" alt="{{ owner.name }}" onerror="this.parentElement.classList.add('no-photo'); this.remove()" />
+      <div class="cube-wrap">
+        <div class="cube">
+          <div class="face f1"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="Python" /></div>
+          <div class="face f2"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/django/django-plain.svg" alt="Django" /></div>
+          <div class="face f3"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript" /></div>
+          <div class="face f4"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" /></div>
+          <div class="face f5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="HTML5" /></div>
+          <div class="face f6"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git" /></div>
+        </div>
+      </div>
+    </div>
+    <div class="hud hud-tl">SYS.ONLINE<br />v2.0.26</div>
+    <div class="hud hud-tr"><i></i><i></i><i></i></div>
+    <div class="nametag">
+      <b>{{ owner.name|upper }}</b>
+      <span data-i18n="home.role">Full-Stack · Python / Django dasturchi</span>
+    </div>
+    <div class="vert"><span data-i18n="home.vert">Pastga — loyihalar</span></div>
+  </div>
+
+  <div class="stats a" style="--i:7">
+    <div class="stat"><svg viewBox="0 0 24 24"><path d="m12 2 3 6 6 .9-4.5 4.3 1 6.3L12 16.5 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg><b><span data-count="2">0</span>+</b><small data-i18n="stats.years">Yillik tajriba</small></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/></svg><b><span data-count="{{ project_count }}">0</span>+</b><small data-i18n="stats.projects">Loyihalar</small></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><b><span data-count="15">0</span>+</b><small data-i18n="stats.clients">Mamnun mijozlar</small></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><b><span data-count="12">0</span></b><small data-i18n="stats.tech">Texnologiyalar</small></div>
+    <div class="quote">
+      <p data-i18n="stats.quote">"YAXSHI KOD — O'ZI HAQIDA GAPIRADI."</p>
+      <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Scroll down: services ===== -->
+<section class="sec">
+  <div class="sec-head">
+    <p class="label a"><i class="sq"></i><span>01 /</span> <span data-i18n="sec.srv.label">Xizmatlar</span></p>
+    <h2 class="head-title a"><span data-i18n="sec.srv.t1">NIMA</span> <span class="lime" data-i18n="sec.srv.t2">QILAMAN</span><i class="arrow-dr">↘</i></h2>
+  </div>
+  <div class="services">
+    <div class="panel svc a" style="--i:0">
+      <span class="svc-num">01</span>
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1"/><rect x="3" y="15" width="18" height="6" rx="1"/><path d="M7 6h.01M7 18h.01M12 9v6"/></svg>
+      <h3 data-i18n="srv.1t">Backend</h3>
+      <p data-i18n="srv.1d">Python va Django'da xavfsiz, tez ishlaydigan server qismi, REST API va admin panellar.</p>
+      <div class="pc-tags"><span>Python</span><span>Django</span><span>DRF</span></div>
+    </div>
+    <div class="panel svc a" style="--i:1">
+      <span class="svc-num">02</span>
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="1"/><path d="M8 21h8M9 9l-2 2 2 2m6-4 2 2-2 2"/></svg>
+      <h3 data-i18n="srv.2t">Frontend</h3>
+      <p data-i18n="srv.2d">HTML, CSS va JavaScript'da zamonaviy, animatsiyali va telefonga moslashgan saytlar.</p>
+      <div class="pc-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+    </div>
+    <div class="panel svc a" style="--i:2">
+      <span class="svc-num">03</span>
+      <svg viewBox="0 0 24 24"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5z"/></svg>
+      <h3 data-i18n="srv.3t">Telegram botlar</h3>
+      <p data-i18n="srv.3d">O'yin, buyurtma va navbat botlari — ma'lumotlar bazasi va admin bilan.</p>
+      <div class="pc-tags"><span>Bot API</span><span>Aiogram</span></div>
+    </div>
+    <div class="panel svc a" style="--i:3">
+      <span class="svc-num">04</span>
+      <svg viewBox="0 0 24 24"><path d="M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10z"/><circle cx="12" cy="10" r="2"/><path d="M9 16l-3 4m9-4 3 4"/></svg>
+      <h3 data-i18n="srv.4t">Deploy</h3>
+      <p data-i18n="srv.4d">Saytni internetga chiqarish: Render, GitHub Pages, domen va server sozlash.</p>
+      <div class="pc-tags"><span>Render</span><span>Git</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Logo strip ===== -->
+<div class="logo-strip a" aria-hidden="true">
+  <div class="logo-track">
+    {% for i in "12" %}
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" />
+    <img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/django/django-plain.svg" alt="" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" />
+    <img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" />
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ===== Selected work preview ===== -->
+<section class="sec">
+  <div class="sec-head sec-head-row">
+    <div>
+      <p class="label a"><i class="sq"></i><span>02 /</span> <span data-i18n="sec.work.label">Loyihalar</span></p>
+      <h2 class="head-title a"><span data-i18n="proj.t1">TANLANGAN</span> <span class="lime" data-i18n="proj.t2">ISHLAR</span></h2>
+    </div>
+    <a href="{% url 'projects' %}" class="btn btn-line a"><span data-i18n="sec.work.all">Barcha loyihalar</span><i>→</i></a>
+  </div>
+  <div class="pgrid pgrid-3">
+    {% for p in projects %}{% include "core/_pcard.html" %}{% endfor %}
+  </div>
+</section>
+
+<!-- ===== Process ===== -->
+<section class="sec">
+  <div class="sec-head">
+    <p class="label a"><i class="sq"></i><span>03 /</span> <span data-i18n="sec.proc.label">Ish jarayoni</span></p>
+    <h2 class="head-title a"><span data-i18n="sec.proc.t1">QANDAY</span> <span class="lime" data-i18n="sec.proc.t2">ISHLAYMAN</span></h2>
+  </div>
+  <div class="process">
+    <div class="step a" style="--i:0"><b>01</b><h3 data-i18n="proc.1t">Tahlil</h3><p data-i18n="proc.1d">G'oyangizni tinglayman, maqsad va talablarni aniqlaymiz.</p></div>
+    <div class="step a" style="--i:1"><b>02</b><h3 data-i18n="proc.2t">Dizayn</h3><p data-i18n="proc.2d">Sahifalar tuzilishi va zamonaviy ko'rinishni tayyorlayman.</p></div>
+    <div class="step a" style="--i:2"><b>03</b><h3 data-i18n="proc.3t">Dasturlash</h3><p data-i18n="proc.3d">Toza kod bilan frontend, backend va botni yozaman.</p></div>
+    <div class="step a" style="--i:3"><b>04</b><h3 data-i18n="proc.4t">Ishga tushirish</h3><p data-i18n="proc.4d">Internetga joylayman va keyin ham qo'llab-quvvatlayman.</p></div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta a">
+  <div class="cta-text">
+    <p class="label"><i class="sq"></i><span data-i18n="cta.label">Loyihangiz bormi?</span></p>
+    <h2><span data-i18n="cta.t1">KELING,</span> <span data-i18n="cta.t2">BIRGA QURAMIZ</span></h2>
+  </div>
+  <div class="cta-actions">
+    <a href="{{ owner.telegram }}" target="_blank" rel="noopener" class="btn btn-dark"><span>Telegram</span><i>↗</i></a>
+    <a href="{% url 'contact' %}" class="btn btn-dark-line"><span data-i18n="home.btn2">Bog'lanish</span><i>→</i></a>
+  </div>
+</section>
+{% endblock %}

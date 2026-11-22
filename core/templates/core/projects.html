@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<section class="projects-page">
+  <div class="page-head">
+    <h1 class="head-title a" style="--i:0"><span data-i18n="proj.t1" data-scramble>TANLANGAN</span><br /><span class="lime" data-i18n="proj.t2" data-scramble>ISHLAR</span><i class="arrow-dr">↘</i></h1>
+    <p class="head-note a" style="--i:1" data-i18n="proj.note">Real loyihalarim: veb-saytlar va Telegram botlar. Har birini ochib ko'rishingiz mumkin.</p>
+    <div class="filters a" style="--i:2">
+      <button class="on" data-filter="all" data-i18n="proj.all">Hammasi</button>
+      <button data-filter="web" data-i18n="proj.web">Veb-saytlar</button>
+      <button data-filter="bot" data-i18n="proj.bot">Telegram botlar</button>
+    </div>
+  </div>
+
+  <div class="pgrid">
+    {% for p in projects %}
+    {% include "core/_pcard.html" %}
+    {% empty %}
+    <p class="empty">Admin paneldan loyiha qo'shing: /admin</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
