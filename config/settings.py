@@ -113,7 +113,7 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
 # --- Owner info shown on the site ---
 OWNER = {
-    "name": "Abdulla Polatov",
+    "name": "Abdulla Pulatov",
     "email": "abdullapolatov111@gmail.com",
     "phones": [
         {"display": "+998 93 698 08 27", "tel": "+998936980827"},

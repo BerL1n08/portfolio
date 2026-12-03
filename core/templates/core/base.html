@@ -4,65 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="csrf-token" content="{{ csrf_token }}" />
-  <title>{% block title %}{{ owner.name }}{% endblock %} — Full-Stack Developer</title>
+  <meta name="theme-color" content="#0a0a0b" />
+  <title>{{ owner.name }} — Full-Stack Developer</title>
+  <link rel="icon" href="{% static 'core/img/logo.webp' %}" type="image/webp" />
   <meta name="description" content="{{ owner.name }} — Full-Stack Web Developer: Python, Django, JavaScript, Telegram bots." />
+  <script>
+    /* Decide before first paint: build the page with agents, or show it finished. */
+    (function () {
+      var d = document.documentElement, seen = false;
+      try { var a = localStorage.getItem("accent"); if (a) d.style.setProperty("--accent", a); } catch (e) {}
+      try { seen = sessionStorage.getItem("built") === "1"; } catch (e) {}
+      if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("will-build");
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v={{ asset_ver }}" />
 </head>
-<body class="page-{{ page }}">
-
-  <!-- page transition curtain -->
-  <div class="curtain" id="curtain" aria-hidden="true">
-    <div class="curtain-blue"></div>
-    <div class="curtain-line"></div>
-    <div class="curtain-label"><span id="curtainNum">{{ page_num }}</span> / 04</div>
-  </div>
-
-  <div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div><div class="bg-scan"></div></div>
-
-  <header class="top">
-    <div class="top-row">
-      <a href="{% url 'home' %}" class="logo">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 14 6h4l10 20h-5l-2-4.5h-10L9 26zm8.8-9h6.4L16 10.5z"/><rect x="4" y="27.5" width="24" height="2"/></svg>
-        <span>ABDULLA<b>.DEV</b></span>
-      </a>
-      <nav class="menu" id="menu">
-        <a href="{% url 'home' %}" class="{% if page == 'home' %}on{% endif %}"><i>01</i><span data-i18n="nav.home">Bosh sahifa</span></a>
-        <a href="{% url 'projects' %}" class="{% if page == 'projects' %}on{% endif %}"><i>02</i><span data-i18n="nav.projects">Loyihalar</span></a>
-        <a href="{% url 'about' %}" class="{% if page == 'about' %}on{% endif %}"><i>03</i><span data-i18n="nav.about">Men haqimda</span></a>
-        <a href="{% url 'contact' %}" class="{% if page == 'contact' %}on{% endif %}"><i>04</i><span data-i18n="nav.contact">Aloqa</span></a>
-      </nav>
-      <div class="top-right">
-        <div class="lang" id="lang"><button data-lang="uz">UZ</button><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
-        <span class="avail"><span data-i18n="top.avail">Frilansga ochiq</span><i></i></span>
-        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
-
-  <main class="stage">
-    {% block content %}{% endblock %}
-  </main>
-
-  <aside class="side" aria-hidden="true">
-    <span class="side-num">{{ page_num }}<small>/04</small></span>
-    <a href="{% url next_page %}" class="side-next"><span data-i18n="side.next">Keyingi sahifa</span> ↓</a>
-  </aside>
-
-  <footer class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      {% for i in "1234" %}<span data-i18n="ticker">KELAJAKNI BIRGA QURAMIZ</span><b>✦</b><span>PYTHON · DJANGO · JAVASCRIPT</span><b>✦</b>{% endfor %}
-    </div>
-  </footer>
-
-  <div class="scroll-bar" id="scrollBar"></div>
-  <button class="to-top" id="toTop" aria-label="Top">↑</button>
-  <div class="toast" id="toast"></div>
-
-  {% block scripts %}{% endblock %}
+<body>
+  {% block content %}{% endblock %}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="{% static 'core/js/i18n.js' %}?v={{ asset_ver }}"></script>
+  <script src="{% static 'core/js/builder.js' %}?v={{ asset_ver }}"></script>
   <script src="{% static 'core/js/main.js' %}?v={{ asset_ver }}"></script>
 </body>
 </html>

@@ -8,3 +8,4 @@ staticfiles/
 _old/
 prompt.md
 .vscode/
+.claude/

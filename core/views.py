@@ -4,52 +4,49 @@ from pathlib import Path
 from django.conf import settings
 from django.core.cache import cache
 from django.http import JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from . import telegram
-from .models import Message, Project, Skill
+from .models import Message, Project
 
 RATE_LIMIT = 3          # max messages
 RATE_WINDOW = 10 * 60   # per 10 minutes, per IP
 
-PAGES = [("home", "01"), ("projects", "02"), ("about", "03"), ("contact", "04")]
 STATIC_DIR = Path(__file__).resolve().parent / "static" / "core"
+ASSETS = [("css", "style.css"), ("js", "i18n.js"), ("js", "builder.js"), ("js", "main.js")]
 
 
 def _asset_version():
     """Cache-busting: changes whenever CSS/JS files change, so browsers never use stale copies."""
-    files = [STATIC_DIR / "css" / "style.css", STATIC_DIR / "js" / "main.js", STATIC_DIR / "js" / "i18n.js"]
+    files = [STATIC_DIR / d / f for d, f in ASSETS]
     return str(int(max(f.stat().st_mtime for f in files if f.exists())))
 
 
-def _render(request, page, **ctx):
-    idx = [p for p, _ in PAGES].index(page)
-    ctx.update(
-        asset_ver=_asset_version(),
-        owner=settings.OWNER,
-        page=page,
-        page_num=PAGES[idx][1],
-        next_page=PAGES[(idx + 1) % len(PAGES)][0],
-        project_count=Project.objects.filter(is_active=True).count(),
-    )
-    return render(request, f"core/{page}.html", ctx)
-
-
 def home(request):
-    return _render(request, "home", projects=Project.objects.filter(is_active=True)[:3])
+    owner = settings.OWNER
+    parts = owner["name"].split()
+    projects = Project.objects.filter(is_active=True)
+    return render(request, "core/home.html", {
+        "asset_ver": _asset_version(),
+        "owner": owner,
+        "first_name": parts[0],
+        "initials": "".join(p[0] for p in parts[:2]).upper(),
+        "projects": projects,
+        "project_count": projects.count(),
+    })
 
 
 def projects(request):
-    return _render(request, "projects", projects=Project.objects.filter(is_active=True))
+    return redirect("/#work")
 
 
 def about(request):
-    return _render(request, "about", skills=Skill.objects.all())
+    return redirect("/#about")
 
 
 def contact_page(request):
-    return _render(request, "contact")
+    return redirect("/#contact")
 
 
 def _client_ip(request):

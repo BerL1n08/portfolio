@@ -1,185 +1,97 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canAnimate = "IntersectionObserver" in window && !reduce;
-  if (canAnimate) document.documentElement.classList.add("anim");
+  const html = document.documentElement;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } },
+  };
+
+  /* ================= Giant outlined word: fit to the row width ================= */
+  const giant = $("#giant");
+  function fitGiant() {
+    if (!giant) return;
+    const box = giant.parentElement;
+    giant.style.fontSize = "100px";
+    const w = giant.scrollWidth;
+    if (w) giant.style.fontSize = Math.min(400, (box.clientWidth / w) * 100 * 0.995) + "px";
+  }
+  window.fitGiant = fitGiant;
+  addEventListener("resize", fitGiant);
+  fitGiant();
+  if (document.fonts) document.fonts.ready.then(fitGiant);
 
   /* ================= i18n ================= */
-  let lang = "uz";
-  try { lang = localStorage.getItem("lang") || "uz"; } catch (e) {}
+  let lang = store.get("lang") || "uz";
   const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.uz[k] || "";
 
-  function applyLang(l, animate) {
+  function applyLang(l) {
     lang = I18N[l] ? l : "uz";
-    document.documentElement.lang = lang;
-    $$("[data-i18n]").forEach((el) => {
-      const v = t(el.dataset.i18n);
-      if (!v) return;
-      if (animate && el.hasAttribute("data-scramble")) scramble(el, v);
-      else el.textContent = v;
-    });
+    html.lang = lang;
+    $$("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (v) el.textContent = v; });
     $$("[data-i18n-html]").forEach((el) => { const v = t(el.dataset.i18nHtml); if (v) el.innerHTML = v; });
-    $$(".tr").forEach((el) => { el.textContent = el.dataset[lang] || el.dataset.uz; });
+    $$(".trd").forEach((el) => { el.textContent = el.dataset[lang] || el.dataset.uz; });
     $$("#lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
-    try { localStorage.setItem("lang", lang); } catch (e) {}
+    store.set("lang", lang);
+    fitGiant();
+    if (window.Builder) window.Builder.relabel();
   }
-  $$("#lang button").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang, true)));
-
-  /* ================= Text scramble ================= */
-  const GLYPHS = "!<>-_\\/[]{}=+*^?#01ABCDEFXZ";
-  function scramble(el, finalText) {
-    if (reduce) { el.textContent = finalText; return; }
-    const len = finalText.length;
-    let frame = 0;
-    clearInterval(el._scr);
-    el._scr = setInterval(() => {
-      let out = "";
-      for (let i = 0; i < len; i++) {
-        if (finalText[i] === " " || i < frame / 2) out += finalText[i];
-        else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      }
-      el.textContent = out;
-      if (++frame / 2 > len) { clearInterval(el._scr); el.textContent = finalText; }
-    }, 32);
-  }
-
-  /* ================= Page transitions ================= */
-  const curtain = $("#curtain");
-  function reveal() {
-    curtain.classList.remove("prep", "cover");
-    curtain.classList.add("leave");
-    document.body.classList.add("ready");
-    observeAnims();
-  }
-
-  /* ================= Scroll-triggered entrance ================= */
-  // Deterministic: measure positions on load / scroll / resize (no IntersectionObserver timing issues).
-  let pending = null, firstBatch = true, ticking = false;
-  function showEl(el, k) {
-    if (firstBatch) el.style.setProperty("--base", "250ms");   // first screen keeps designed order (--i)
-    else el.style.setProperty("--i", Math.min(k, 5));          // later: stagger within the batch
-    el.classList.add("in");
-    setTimeout(() => {
-      $$("[data-scramble]", el).concat(el.matches("[data-scramble]") ? [el] : [])
-        .forEach((s, i) => setTimeout(() => scramble(s, s.textContent), i * 120));
-      $$("[data-count]", el).forEach(countUp);
-      $$(".skill", el).forEach(fillSkill);
-    }, 350);
-  }
-  function checkAnims() {
-    ticking = false;
-    if (!pending || !pending.length) return;
-    const limit = innerHeight * 0.94, now = [], rest = [];
-    pending.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      (r.top < limit && r.bottom > 0 ? now : rest).push(el);
-    });
-    now.forEach(showEl);
-    if (now.length) firstBatch = false;
-    pending = rest;
-  }
-  const queueCheck = () => { if (!ticking) { ticking = true; requestAnimationFrame(checkAnims); } };
-  function observeAnims() {
-    if (pending) return;
-    pending = $$(".a");
-    if (!canAnimate) { pending.forEach(showEl); pending = []; return; }
-    checkAnims();
-    addEventListener("scroll", queueCheck, { passive: true });
-    addEventListener("resize", queueCheck);
-  }
-
-  /* ================= Scroll progress + back to top ================= */
-  const scrollBar = $("#scrollBar"), toTop = $("#toTop");
-  function onScroll() {
-    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    scrollBar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
-    toTop.classList.toggle("show", h.scrollTop > 500);
-  }
-  addEventListener("scroll", onScroll, { passive: true });
-  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
-  onScroll();
-  function go(url, num) {
-    if (reduce) { location.href = url; return; }
-    $("#curtainNum").textContent = num || "";
-    curtain.classList.remove("leave");
-    curtain.classList.add("prep");
-    void curtain.offsetWidth; // reflow
-    curtain.classList.remove("prep");
-    curtain.classList.add("cover");
-    setTimeout(() => (location.href = url), 620);
-  }
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("a");
-    if (!a || a.target === "_blank" || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || url.pathname === location.pathname || url.pathname.startsWith("/admin")) return;
-    e.preventDefault();
-    const num = { "/": "01", "/projects/": "02", "/about/": "03", "/contact/": "04" }[url.pathname];
-    go(url.href, num);
-  });
-  // back/forward cache: make sure curtain is open again
-  addEventListener("pageshow", (e) => { if (e.persisted) reveal(); });
-
-  // keyboard: ← → between pages
-  const order = ["/", "/projects/", "/about/", "/contact/"];
-  addEventListener("keydown", (e) => {
-    if (/input|textarea/i.test(document.activeElement.tagName)) return;
-    const i = order.indexOf(location.pathname);
-    if (i < 0) return;
-    if (e.key === "ArrowRight") go(order[(i + 1) % 4], String(((i + 1) % 4) + 1).padStart(2, "0"));
-    if (e.key === "ArrowLeft") go(order[(i + 3) % 4], String(((i + 3) % 4) + 1).padStart(2, "0"));
-  });
-
-  /* ================= Counters ================= */
-  function countUp(n) {
-    const target = +n.dataset.count, dur = 1400;
-    if (reduce) { n.textContent = target; return; }
-    let t0;
-    const step = (now) => {
-      t0 = t0 || now;
-      const k = Math.min(1, (now - t0) / dur);
-      n.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    setTimeout(() => requestAnimationFrame(step), 300);
-  }
-
-  /* ================= Segmented skill bars ================= */
-  function fillSkill(s, si) {
-    const v = +s.dataset.v, segs = $$(".track i", s);
-    const full = Math.floor(v / 10), half = v % 10 >= 5;
-    segs.forEach((seg, i) => setTimeout(() => {
-      if (i < full) seg.classList.add("lit");
-      else if (i === full && half) seg.classList.add("half");
-    }, 200 + si * 110 + i * 55));
-  }
-
-  /* ================= Mobile menu ================= */
-  const burger = $("#burger"), menu = $("#menu");
-  const setMenu = (open) => {
-    burger.classList.toggle("open", open);
-    menu.classList.toggle("open", open);
-    document.body.classList.toggle("menu-open", open);
-  };
-  burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-  $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
-
-  /* ================= Project filters ================= */
-  $$(".filters button").forEach((b) => b.addEventListener("click", () => {
-    $$(".filters button").forEach((x) => x.classList.toggle("on", x === b));
-    const f = b.dataset.filter;
-    $$(".pcard").forEach((c) => c.classList.toggle("hide", f !== "all" && c.dataset.kind !== f));
+  $$("#lang button").forEach((b) => b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    // Text is being typed from the current language, so finish the build first.
+    if (window.Builder && window.Builder.state !== "done" && window.Builder.state !== "idle") window.Builder.skip();
+    applyLang(b.dataset.lang);
   }));
 
-  /* ================= QR code ================= */
-  const qr = $("#qr");
-  if (qr && window.QRCode) {
-    new QRCode(qr, { text: qr.dataset.url, width: 184, height: 184, colorDark: "#05060f", colorLight: "#c8ff1e", correctLevel: QRCode.CorrectLevel.M });
+  /* ================= Accent color swatches ================= */
+  const swatches = $$("#swatches button");
+  function setAccent(c, save) {
+    html.style.setProperty("--accent", c);
+    swatches.forEach((b) => b.classList.toggle("on", b.dataset.c === c));
+    if (save) store.set("accent", c);
+  }
+  swatches.forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setAccent(b.dataset.c, true); }));
+  setAccent(store.get("accent") || swatches[0]?.dataset.c || "#ffd60a", false);
+
+  /* ================= Mobile menu ================= */
+  const burger = $("#burger"), nav = $("#nav");
+  const setMenu = (open) => { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", String(open)); };
+  burger.addEventListener("click", (e) => { e.stopPropagation(); setMenu(!nav.classList.contains("open")); });
+  $$("a", nav).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+  /* ================= Count-up numbers ================= */
+  function countUp(el) {
+    const end = parseInt(el.dataset.count, 10) || 0;
+    const t0 = performance.now(), dur = 1100, token = (el._tok = Symbol());
+    const step = (now) => {
+      if (el._tok !== token) return;
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  document.addEventListener("b:reveal", (e) => {
+    const el = e.target;
+    (el.matches("[data-count]") ? [el] : $$("[data-count]", el)).forEach(countUp);
+  });
+  if (!html.classList.contains("will-build") && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { countUp(en.target); io.unobserve(en.target); }
+    }), { threshold: 0.6 });
+    $$("[data-count]").forEach((el) => io.observe(el));
   }
 
-  /* ================= Contact form -> Django -> Telegram ================= */
-  const form = $("#contactForm"), toast = $("#toast");
+  /* ================= Project filters ================= */
+  $$("#filters button").forEach((b) => b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    $$("#filters button").forEach((x) => x.classList.toggle("on", x === b));
+    const f = b.dataset.f;
+    $$(".card").forEach((c) => c.classList.toggle("hide", f !== "all" && c.dataset.kind !== f));
+  }));
+
+  /* ================= Toast ================= */
+  const toast = $("#toast");
   let toastTimer;
   function showToast(msg, ok) {
     toast.textContent = msg;
@@ -187,6 +99,9 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("show"), 4500);
   }
+
+  /* ================= Contact form -> /api/contact/ -> Telegram ================= */
+  const form = $("#contactForm");
   if (form) {
     const btn = $("#sendBtn");
     form.addEventListener("submit", async (e) => {
@@ -220,11 +135,5 @@
     $$(".field input, .field textarea", form).forEach((el) => el.addEventListener("input", () => el.closest(".field").classList.remove("err")));
   }
 
-  /* ================= Boot ================= */
-  applyLang(lang, false);
-  let booted = false;
-  const boot = () => { if (!booted) { booted = true; reveal(); } };
-  // wait for fonts (not for slow screenshot images), max 1.2s
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(boot, 120));
-  setTimeout(boot, 1200);
+  applyLang(lang);
 })();
