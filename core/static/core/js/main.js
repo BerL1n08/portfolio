@@ -114,6 +114,21 @@
         if (bad) ok = false;
       });
       if (!ok) return showToast(t("form.invalid"), false);
+      // Static site (GitHub Pages) has no server: open Telegram with the message pre-filled.
+      if (form.dataset.tg) {
+        const L = { uz: ["Salom! Portfoliodan yozyapman.", "✅ Telegram ochildi — xabarni yuboring."],
+                    en: ["Hi! Writing from your portfolio.", "✅ Telegram opened — just press Send."],
+                    ru: ["Привет! Пишу с портфолио.", "✅ Telegram открыт — отправьте сообщение."] }[lang] || [];
+        const text = `${L[0] || ""}
+
+👤 ${data.name}
+📞 ${data.contact}
+
+💬 ${data.message}`;
+        window.open(`${form.dataset.tg}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        form.reset();
+        return showToast(L[1] || "✅", true);
+      }
       btn.classList.add("loading");
       try {
         const res = await fetch("/api/contact/", {
