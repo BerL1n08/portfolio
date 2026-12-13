@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta name="base" content="/portfolio/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="SfOOuM1NiX8P1GvLAqPFIqVT39gjZuOjixunUjdHdDnWk8S3NjJ7ytDpAMA9Ffvu" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <title>Abdulla Pulatov — Full-Stack Developer</title>
+  <link rel="icon" href="static/core/img/logo.webp" type="image/webp" />
+  <meta name="description" content="Abdulla Pulatov — Full-Stack Web Developer: Python, Django, JavaScript, Telegram bots." />
+  <script>
+    /* Decide before first paint: build the page with agents, or show it finished. */
+    (function () {
+      var d = document.documentElement, seen = false;
+      try { var a = localStorage.getItem("accent"); if (a) d.style.setProperty("--accent", a); } catch (e) {}
+      try { seen = sessionStorage.getItem("built") === "1"; } catch (e) {}
+      if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("will-build");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/core/css/style.css?v=1797164703" />
+</head>
+<body>
+  
+<header class="top" id="top">
+  <div class="wrap top-row">
+    <a href="#top" class="logo" data-b><b>AP</b><span>Abdulla Pulatov</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about" data-b="t" data-i18n="nav.about">Men haqimda</a>
+      <a href="#work" data-b="t" data-i18n="nav.work">Ishlar</a>
+      <a href="#stack" data-b="t" data-i18n="nav.stack">Texnologiyalar</a>
+      <a href="#contact" data-b="t" data-i18n="nav.contact">Aloqa</a>
+    </nav>
+    <div class="lang" id="lang" data-b><button data-lang="uz">UZ</button><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
+    <span class="pill" data-b><i></i><span data-i18n="top.avail">Frilansga ochiq</span></span>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap">
+    <div class="giant-box"><h2 class="giant" id="giant" data-b="t" data-i18n="hero.giant" aria-hidden="true">DASTURCHI</h2></div>
+
+    <div class="hero-grid">
+      <div class="hero-main">
+        <p class="hi" data-b="t" data-i18n="hero.hi">Salom, men</p>
+        <div class="name-row">
+          <h1 class="name" data-b>ABDULLA.</h1>
+          <div class="swatches" id="swatches" data-b="pop" aria-label="Accent color">
+            <button style="--c:#ffd60a" data-c="#ffd60a" aria-label="Yellow"></button>
+            <button style="--c:#c6f432" data-c="#c6f432" aria-label="Lime"></button>
+            <button style="--c:#ff7a59" data-c="#ff7a59" aria-label="Coral"></button>
+            <button style="--c:#a78bfa" data-c="#a78bfa" aria-label="Violet"></button>
+          </div>
+        </div>
+        <p class="role" data-b="t" data-i18n="hero.role">Full-Stack dasturchi · Python / Django</p>
+        <p class="lead" data-b="t" data-i18n-html="hero.lead">Men <b>veb-saytlar</b>, <b>Telegram botlar</b> va <b>REST API</b>lar yarataman — g'oyadan to internetga chiqqungacha.</p>
+        <div class="btns">
+          <a href="#work" class="btn btn-a" data-b><span data-i18n="hero.btn1">Ishlarimni ko'rish</span><i>→</i></a>
+          <a href="https://t.me/+998936980827" target="_blank" rel="noopener" class="btn" data-b><span data-i18n="hero.btn2">Telegram'da yozish</span><i>↗</i></a>
+        </div>
+      </div>
+
+      <div class="photo-wrap" data-b>
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="ringPath" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" /></defs>
+          <g><text><textPath href="#ringPath">PYTHON • DJANGO • JAVASCRIPT • TELEGRAM BOTS • REST API • </textPath></text></g>
+        </svg>
+        <div class="photo">
+          <img src="static/core/img/logo.webp" alt="pulatov.web logo" width="720" height="720" />
+        </div>
+        <span class="photo-tag" data-b="pop"><i></i><span data-i18n="hero.badge">Buyurtma olaman</span></span>
+      </div>
+
+      <aside class="now">
+        <h4 data-b="t" data-i18n="now.title">Nima qilaman</h4>
+        <ul data-b>
+          <li data-b><b data-i18n="now.1t">Backend va API</b><p data-i18n="now.1d">Django'da xavfsiz server qismi, admin panel va REST API.</p></li>
+          <li data-b><b data-i18n="now.2t">Telegram botlar</b><p data-i18n="now.2d">Buyurtma, navbat va o'yin botlari — baza va admin bilan.</p></li>
+          <li data-b><b data-i18n="now.3t">Zamonaviy saytlar</b><p data-i18n="now.3d">Animatsiyali, telefonga moslashgan va tez yuklanadigan sahifalar.</p></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="stats" data-b>
+      <div class="stat" data-b><b><span data-count="2">2</span>+</b><span data-i18n="stats.years">yillik tajriba</span></div>
+      <div class="stat" data-b><b><span data-count="7">7</span>+</b><span data-i18n="stats.projects">tayyor loyiha</span></div>
+      <div class="stat" data-b><b><span data-count="15">15</span>+</b><span data-i18n="stats.clients">mamnun mijoz</span></div>
+      <div class="stat" data-b><b>24/7</b><span data-i18n="stats.support">aloqada va yordamga tayyor</span></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="sec wrap" id="about">
+    <p class="kicker" data-b="t" data-i18n="about.kicker">01 / Men haqimda</p>
+    <h2 class="h2" data-b="t" data-i18n="about.title">Qanday boshlangan</h2>
+    <div class="about">
+      <div>
+        <p data-b="t" data-i18n="about.p1">2 yillik tajribaga ega Full-Stack dasturchiman. Python va Django'da backend, JavaScript'da zamonaviy interfeyslar va Telegram botlar yarataman.</p>
+        <p data-b="t" data-i18n="about.p2">Toza kod, tezkorlik va foydalanuvchi uchun qulaylik — mening asosiy tamoyillarim.</p>
+        <blockquote class="quote" data-b="t" data-i18n="about.quote">Yaxshi kod o'zi haqida gapiradi. Zo'r kod — natija haqida.</blockquote>
+        <ul class="facts">
+          <li data-b><small data-i18n="about.f1">Joylashuv</small><b data-i18n="about.f1v">Toshkent, O'zbekiston</b></li>
+          <li data-b><small data-i18n="about.f2">Tillar</small><b data-i18n="about.f2v">O'zbek, Rus, Ingliz</b></li>
+          <li data-b><small data-i18n="about.f3">Holat</small><b class="ok" data-i18n="about.f3v">Ishga tayyor</b></li>
+        </ul>
+      </div>
+      <ol class="tl">
+        <li class="tl-i" data-b><span class="tl-y">2024</span><div><b data-i18n="tl.1t">Frontend asoslari</b><p data-i18n="tl.1d">HTML, CSS, JavaScript — birinchi saytlar GitHub Pages'da.</p></div></li>
+        <li class="tl-i" data-b><span class="tl-y">2024</span><div><b data-i18n="tl.2t">Python va Telegram botlar</b><p data-i18n="tl.2d">O'yin va buyurtma botlari, ma'lumotlar bazasi bilan ishlash.</p></div></li>
+        <li class="tl-i" data-b><span class="tl-y">2025</span><div><b data-i18n="tl.3t">Full-Stack dasturchi</b><p data-i18n="tl.3d">Django platformalar, REST API, Render'da deploy.</p></div></li>
+        <li class="tl-i" data-b><span class="tl-y" data-i18n="tl.4y">HOZIR</span><div><b data-i18n="tl.4t">Keyingi loyiha</b><p data-i18n="tl.4d">Sizning g'oyangiz shu ro'yxatda keyingisi bo'lishi mumkin.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="sec wrap" id="work">
+    <p class="kicker" data-b="t" data-i18n="work.kicker">02 / Loyihalar</p>
+    <div class="work-head">
+      <div>
+        <h2 class="h2" data-b="t" data-i18n="work.title">Qilgan ishlarim</h2>
+        <p class="sub" data-b="t" data-i18n="work.sub">Real loyihalar: veb-saytlar va Telegram botlar. Kartani bosing — jonli ochiladi.</p>
+      </div>
+      <div class="filters" id="filters" data-b>
+        <button class="on" data-f="all" data-i18n="work.all">Hammasi</button>
+        <button data-f="web" data-i18n="work.web">Saytlar</button>
+        <button data-f="bot" data-i18n="work.bot">Botlar</button>
+      </div>
+    </div>
+    <div class="cards">
+      
+      <a class="card" data-b data-kind="web" href="https://imax-mobile.onrender.com/" target="_blank" rel="noopener">
+        <div class="card-shot">
+          <span class="card-ico">📱</span>
+          
+            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fimax-mobile.onrender.com%2F?w=900&amp;h=560" alt="IMax Mobile" loading="lazy" onerror="this.remove()" />
+          
+        </div>
+        <div class="card-body">
+          <span class="card-kind"><span data-i18n="work.kweb">Veb-sayt</span> · E-COMMERCE</span>
+          <h3>IMax Mobile</h3>
+          <p class="trd" data-uz="Premium mobil aksessuarlar internet-do&#x27;koni: g&#x27;iloflar, quvvatlagichlar va quloqchinlar — buyurtma va O&#x27;zbekiston bo&#x27;ylab yetkazib berish bilan." data-en="An online store for premium phone accessories: cases, chargers and earphones, with ordering and delivery across Uzbekistan." data-ru="Интернет-магазин премиальных мобильных аксессуаров: чехлы, зарядки и наушники — с заказом и доставкой по Узбекистану.">Premium mobil aksessuarlar internet-do&#x27;koni: g&#x27;iloflar, quvvatlagichlar va quloqchinlar — buyurtma va O&#x27;zbekiston bo&#x27;ylab yetkazib berish bilan.</p>
+          <div class="tags"><span>Python</span><span>Django</span><span>Telegram API</span><span>Render</span></div>
+        </div>
+        <span class="card-go" aria-hidden="true">↗</span>
+      </a>
+      
+      <a class="card" data-b data-kind="web" href="https://berl1n08.github.io/AURA-shop/" target="_blank" rel="noopener">
+        <div class="card-shot">
+          <span class="card-ico">🛍️</span>
+          
+            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fberl1n08.github.io%2FAURA-shop%2F?w=900&amp;h=560" alt="AURA Shop" loading="lazy" onerror="this.remove()" />
+          
+        </div>
+        <div class="card-body">
+          <span class="card-kind"><span data-i18n="work.kweb">Veb-sayt</span> · E-COMMERCE</span>
+          <h3>AURA Shop</h3>
+          <p class="trd" data-uz="Premium elektronika va texnologiyalar uchun zamonaviy internet-do&#x27;kon." data-en="Next-gen online store for premium electronics and tech." data-ru="Современный интернет-магазин премиальной электроники и техники.">Premium elektronika va texnologiyalar uchun zamonaviy internet-do&#x27;kon.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+        <span class="card-go" aria-hidden="true">↗</span>
+      </a>
+      
+      <a class="card" data-b data-kind="web" href="https://berl1n08.github.io/weather-now/" target="_blank" rel="noopener">
+        <div class="card-shot">
+          <span class="card-ico">🌤️</span>
+          
+            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fberl1n08.github.io%2Fweather-now%2F?w=900&amp;h=560" alt="Weather Now" loading="lazy" onerror="this.remove()" />
+          
+        </div>
+        <div class="card-body">
+          <span class="card-kind"><span data-i18n="work.kweb">Veb-sayt</span> · WEATHER APP</span>
+          <h3>Weather Now</h3>
+          <p class="trd" data-uz="Shahar qidiruvi, soatlik va kunlik prognoz, namlik va shamol ko&#x27;rsatkichlari bilan ob-havo ilovasi." data-en="Weather app with city search, hourly &amp; daily forecast, humidity and wind." data-ru="Приложение погоды: поиск города, почасовой и дневной прогноз, влажность и ветер.">Shahar qidiruvi, soatlik va kunlik prognoz, namlik va shamol ko&#x27;rsatkichlari bilan ob-havo ilovasi.</p>
+          <div class="tags"><span>JavaScript</span><span>Weather API</span><span>CSS</span></div>
+        </div>
+        <span class="card-go" aria-hidden="true">↗</span>
+      </a>
+      
+      <a class="card" data-b data-kind="web" href="https://online-school-r6fu.onrender.com/" target="_blank" rel="noopener">
+        <div class="card-shot">
+          <span class="card-ico">🎓</span>
+          
+            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fonline-school-r6fu.onrender.com%2F?w=900&amp;h=560" alt="Online School" loading="lazy" onerror="this.remove()" />
+          
+        </div>
+        <div class="card-body">
+          <span class="card-kind"><span data-i18n="work.kweb">Veb-sayt</span> · E-LEARNING</span>
+          <h3>Online School</h3>
+          <p class="trd" data-uz="Kurslar va o&#x27;quvchilar uchun onlayn ta&#x27;lim platformasi." data-en="Online education platform for courses and students." data-ru="Онлайн-платформа обучения для курсов и учеников.">Kurslar va o&#x27;quvchilar uchun onlayn ta&#x27;lim platformasi.</p>
+          <div class="tags"><span>Python</span><span>Django</span><span>Render</span></div>
+        </div>
+        <span class="card-go" aria-hidden="true">↗</span>
+      </a>
+      
+      <a class="card" data-b data-kind="bot" href="https://t.me/World_President_Game" target="_blank" rel="noopener">
+        <div class="card-shot">
+          <span class="card-ico">🎮</span>
+          
+            <div class="tg">
+              <div class="tg-bar"><i>🎮</i><div><b>President Game</b><small>bot</small></div></div>
+              <div class="tg-msg out">/start</div>
+              <div class="tg-msg">🎮 @World_President_Game</div>
+              <div class="tg-btns"><span></span><span></span></div>
+            </div>
+          
+        </div>
+        <div class="card-body">
+          <span class="card-kind"><span data-i18n="work.kbot">Telegram bot</span> · TELEGRAM GAME</span>
+          <h3>President Game</h3>
+          <p class="trd" data-uz="Telegram ichidagi global strategik o&#x27;yin — davlat prezidenti bo&#x27;lib o&#x27;ynang." data-en="Global strategy game inside Telegram — play as a country&#x27;s president." data-ru="Глобальная стратегическая игра в Telegram — играйте за президента страны.">Telegram ichidagi global strategik o&#x27;yin — davlat prezidenti bo&#x27;lib o&#x27;ynang.</p>
+          <div class="tags"><span>Python</span><span>Telegram Bot API</span></div>
+        </div>
+        <span class="card-go" aria-hidden="true">↗</span>
+      </a>
+      
+      <a class="card" data-b data-kind="bot" href="https://t.me/BarberJasurbot" target="_blank" rel="noopener">
+        <div class="card-shot">
+          <span class="card-ico">💈</span>
+          
+            <div class="tg">
+              <div class="tg-bar"><i>💈</i><div><b>Gentleman Barber</b><small>bot</small></div></div>
+              <div class="tg-msg out">/start</div>
+              <div class="tg-msg">💈 @BarberJasurbot</div>
+              <div class="tg-btns"><span></span><span></span></div>
+            </div>
+          
+        </div>
+        <div class="card-body">
+          <span class="card-kind"><span data-i18n="work.kbot">Telegram bot</span> · BOOKING BOT</span>
+          <h3>Gentleman Barber</h3>
+          <p class="trd" data-uz="Sartaroshxona uchun onlayn navbat va buyurtma qabul qiluvchi Telegram bot." data-en="Telegram bot for barbershop online booking and appointments." data-ru="Telegram-бот для онлайн-записи в барбершоп.">Sartaroshxona uchun onlayn navbat va buyurtma qabul qiluvchi Telegram bot.</p>
+          <div class="tags"><span>Python</span><span>Telegram Bot API</span></div>
+        </div>
+        <span class="card-go" aria-hidden="true">↗</span>
+      </a>
+      
+      <a class="card" data-b data-kind="web" href="https://globevia.onrender.com/" target="_blank" rel="noopener">
+        <div class="card-shot">
+          <span class="card-ico">🌍</span>
+          
+            <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fglobevia.onrender.com%2F?w=900&amp;h=560" alt="Globevia" loading="lazy" onerror="this.remove()" />
+          
+        </div>
+        <div class="card-body">
+          <span class="card-kind"><span data-i18n="work.kweb">Veb-sayt</span> · TRAVEL PLATFORM</span>
+          <h3>Globevia</h3>
+          <p class="trd" data-uz="Dunyoni o&#x27;zingizcha kashf eting — sayohat va yo&#x27;nalishlar platformasi." data-en="Explore the world your way — a travel &amp; destinations platform." data-ru="Открывайте мир по-своему — платформа путешествий и направлений.">Dunyoni o&#x27;zingizcha kashf eting — sayohat va yo&#x27;nalishlar platformasi.</p>
+          <div class="tags"><span>Python</span><span>Django</span><span>Render</span></div>
+        </div>
+        <span class="card-go" aria-hidden="true">↗</span>
+      </a>
+      
+    </div>
+  </section>
+
+  <!-- ================= STACK ================= -->
+  <section class="sec wrap" id="stack">
+    <p class="kicker" data-b="t" data-i18n="stack.kicker">03 / Texnologiyalar</p>
+    <h2 class="h2" data-b="t" data-i18n="stack.title">Nimalar bilan ishlayman</h2>
+    <div class="stack">
+      <div class="grp" data-b>
+        <h4>Backend</h4>
+        <ul data-b>
+          <li data-b="pop"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" />Python</li>
+          <li data-b="pop"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/django/django-plain.svg" alt="" />Django</li>
+          <li data-b="pop"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/djangorest/djangorest-original.svg" alt="" />REST API</li>
+          <li data-b="pop"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" />PostgreSQL</li>
+        </ul>
+      </div>
+      <div class="grp" data-b>
+        <h4>Frontend</h4>
+        <ul data-b>
+          <li data-b="pop"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" />HTML</li>
+          <li data-b="pop"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" />CSS</li>
+          <li data-b="pop"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" />JavaScript</li>
+          <li data-b="pop"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" />Tailwind</li>
+        </ul>
+      </div>
+      <div class="grp" data-b>
+        <h4 data-i18n="stack.tools">Vositalar</h4>
+        <ul data-b>
+          <li data-b="pop"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" />Git</li>
+          <li data-b="pop"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" />GitHub</li>
+          <li data-b="pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5z"/></svg>Aiogram</li>
+          <li data-b="pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10z"/><circle cx="12" cy="10" r="2"/><path d="m9 16-3 4m9-4 3 4"/></svg>Render</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sec wrap" id="contact">
+    <p class="kicker" data-b="t" data-i18n="contact.kicker">04 / Aloqa</p>
+    <h2 class="h2 h2-xl" data-b="t" data-i18n="contact.title">Loyihangiz bormi?</h2>
+    <div class="contact">
+      <div>
+        <p class="sub" data-b="t" data-i18n="contact.p">Sayt, bot yoki API — yozing, birga quramiz. Formadagi xabar to'g'ridan-to'g'ri Telegramimga keladi.</p>
+        <ul class="clist">
+          <li data-b><a href="https://t.me/+998936980827" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5z"/></svg></span><div><small>TELEGRAM</small><b data-i18n="contact.tg">Telegram'da yozish</b></div><i>↗</i></a></li>
+          
+          <li data-b><a href="tel:+998936980827"><span class="ci"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span><div><small data-i18n="contact.phone">TELEFON</small><b>+998 93 698 08 27</b></div><i>↗</i></a></li>
+          
+          <li data-b><a href="tel:+998887330827"><span class="ci"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span><div><small data-i18n="contact.phone">TELEFON</small><b>+998 88 733 08 27</b></div><i>↗</i></a></li>
+          
+          <li data-b><a href="mailto:abdullapolatov111@gmail.com"><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>EMAIL</small><b>abdullapolatov111@gmail.com</b></div><i>↗</i></a></li>
+          <li data-b><a href="https://github.com/berl1n08" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><div><small>GITHUB</small><b>github.com/berl1n08</b></div><i>↗</i></a></li>
+        </ul>
+      </div>
+
+      <form class="form" id="contactForm" data-tg="https://t.me/Pulatov_0827" novalidate data-b>
+        <h3 data-i18n="form.title">Xabar yuborish</h3>
+        <p class="form-sub" data-i18n="form.sub">Xabaringiz to'g'ridan-to'g'ri Telegramimga keladi ⚡</p>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="field"><small data-i18n="form.name">ISMINGIZ</small><input type="text" name="name" maxlength="100" required /></label>
+        <label class="field"><small data-i18n="form.contact">TELEFON YOKI @USERNAME</small><input type="text" name="contact" maxlength="150" required /></label>
+        <label class="field"><small data-i18n="form.msg">XABAR</small><textarea name="message" rows="4" maxlength="3000" required></textarea></label>
+        <button type="submit" class="btn btn-a" id="sendBtn"><span data-i18n="form.send">Yuborish</span><i>→</i><span class="spinner"></span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap" data-b>
+  <span data-b="t">© 2026 Abdulla Pulatov</span>
+  <span class="foot-note" data-b="t" data-i18n-html="foot.note">Bu sahifani 12 ta kursor jonli qurdi. <kbd>R</kbd> — qayta ko'rish.</span>
+</footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="static/core/js/i18n.js?v=1797164703"></script>
+  <script src="static/core/js/builder.js?v=1797164703"></script>
+  <script src="static/core/js/main.js?v=1797164703"></script>
+</body>
+</html>
