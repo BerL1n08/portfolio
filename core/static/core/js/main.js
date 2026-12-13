@@ -109,13 +109,16 @@
     curtain.classList.add("cover");
     setTimeout(() => (location.href = url), 620);
   }
+  // Site may live under a sub-path (GitHub Pages): BASE comes from <meta name="base">.
+  const BASE = ($('meta[name="base"]') || {}).content || "/";
+  const rel = (p) => (p.startsWith(BASE) ? "/" + p.slice(BASE.length) : p);
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a");
     if (!a || a.target === "_blank" || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || url.pathname === location.pathname || url.pathname.startsWith("/admin")) return;
+    if (url.origin !== location.origin || url.pathname === location.pathname || rel(url.pathname).startsWith("/admin")) return;
     e.preventDefault();
-    const num = { "/": "01", "/projects/": "02", "/about/": "03", "/contact/": "04" }[url.pathname];
+    const num = { "/": "01", "/projects/": "02", "/about/": "03", "/contact/": "04" }[rel(url.pathname)];
     go(url.href, num);
   });
   // back/forward cache: make sure curtain is open again
@@ -125,10 +128,10 @@
   const order = ["/", "/projects/", "/about/", "/contact/"];
   addEventListener("keydown", (e) => {
     if (/input|textarea/i.test(document.activeElement.tagName)) return;
-    const i = order.indexOf(location.pathname);
+    const i = order.indexOf(rel(location.pathname));
     if (i < 0) return;
-    if (e.key === "ArrowRight") go(order[(i + 1) % 4], String(((i + 1) % 4) + 1).padStart(2, "0"));
-    if (e.key === "ArrowLeft") go(order[(i + 3) % 4], String(((i + 3) % 4) + 1).padStart(2, "0"));
+    if (e.key === "ArrowRight") go(BASE + order[(i + 1) % 4].slice(1), String(((i + 1) % 4) + 1).padStart(2, "0"));
+    if (e.key === "ArrowLeft") go(BASE + order[(i + 3) % 4].slice(1), String(((i + 3) % 4) + 1).padStart(2, "0"));
   });
 
   /* ================= Counters ================= */
@@ -199,6 +202,21 @@
         if (bad) ok = false;
       });
       if (!ok) return showToast(t("form.invalid"), false);
+      // Static site (GitHub Pages) has no server: open Telegram with the message pre-filled.
+      if (form.dataset.tg) {
+        const L = { uz: ["Salom! Portfoliodan yozyapman.", "✅ Telegram ochildi — xabarni yuboring."],
+                    en: ["Hi! Writing from your portfolio.", "✅ Telegram opened — just press Send."],
+                    ru: ["Привет! Пишу с портфолио.", "✅ Telegram открыт — отправьте сообщение."] }[lang] || [];
+        const text = `${L[0] || ""}
+
+👤 ${data.name}
+📞 ${data.contact}
+
+💬 ${data.message}`;
+        window.open(`${form.dataset.tg}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        form.reset();
+        return showToast(L[1] || "✅", true);
+      }
       btn.classList.add("loading");
       try {
         const res = await fetch("/api/contact/", {
