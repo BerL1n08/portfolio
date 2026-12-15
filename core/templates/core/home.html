@@ -109,7 +109,7 @@
     </div>
     <div class="cards">
       {% for p in projects %}
-      <a class="card" data-b data-kind="{{ p.kind }}" href="{{ p.live_url|default:'#' }}" target="_blank" rel="noopener">
+      <a class="card" data-b data-kind="{{ p.kind }}" href="{{ p.live_url|default:p.github_url|default:'#' }}" target="_blank" rel="noopener">
         <div class="card-shot">
           <span class="card-ico">{{ p.icon }}</span>
           {% if p.preview_url %}

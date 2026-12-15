@@ -1,6 +1,9 @@
 from urllib.parse import quote
 
+from django.contrib.staticfiles import finders
 from django.db import models
+from django.templatetags.static import static
+from django.utils.text import slugify
 
 
 class Project(models.Model):
@@ -47,6 +50,9 @@ class Project(models.Model):
         """Uploaded screenshot, or an automatic live screenshot for websites."""
         if self.image:
             return self.image.url
+        shot = f"core/img/projects/{slugify(self.title)}.webp"
+        if finders.find(shot):  # repodagi statik skrinshot (GitHub Pages'da ham ishlaydi)
+            return static(shot)
         if self.kind == self.KIND_WEB and self.live_url:
             return f"https://s0.wp.com/mshots/v1/{quote(self.live_url, safe='')}?w=900&h=560"
         return ""
