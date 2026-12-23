@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give me a haircut</title>
+<meta name="description" content="An interactive homepage animation: cut the hair with your cursor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#a8dccb; --ink:#17313b; --cream:#fff8ea; --red:#d8412f; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:var(--bg); color:var(--ink); overflow:hidden; font-family:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif; }
+
+  #haircut { position:fixed; inset:0; overflow:hidden; user-select:none; -webkit-user-select:none; }
+  #haircut canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:none; }
+
+  .hc-title { position:absolute; left:clamp(18px,4vw,60px); top:clamp(16px,4vh,44px); font-weight:400;
+    font-size:clamp(34px,6.4vw,96px); line-height:.92; letter-spacing:-.01em; max-width:5.2em; pointer-events:none; }
+
+  .hc-bubble { position:absolute; background:var(--cream); padding:.6em .95em .65em; border-radius:1.25em; pointer-events:none;
+    font-size:clamp(16px,1.7vw,24px); line-height:1.15; max-width:12.5em; transform-origin:0 100%; }
+  .hc-bubble::after { content:""; position:absolute; left:-.55em; bottom:.75em; width:1.3em; height:1.1em; background:inherit;
+    clip-path:polygon(100% 0,0 100%,100% 82%); }
+  .hc-bubble.pop { animation:hc-pop .38s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes hc-pop { from { transform:scale(.7) rotate(-4deg); } to { transform:none; } }
+
+  .hc-tools { position:absolute; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); transform:translateX(-50%);
+    display:flex; gap:6px; padding:6px; background:var(--ink); border-radius:999px; }
+  .hc-tools button { font:inherit; font-size:16px; line-height:1; color:var(--cream); background:none; border:0; border-radius:999px;
+    padding:0 18px; height:46px; cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:8px; }
+  .hc-tools button svg { width:20px; height:20px; flex:none; }
+  .hc-tools button:hover { background:#ffffff1f; }
+  .hc-tools button[aria-pressed="true"] { background:var(--cream); color:var(--ink); }
+  .hc-tools button:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+  .hc-gap { width:2px; margin:10px 2px; background:#ffffff2e; border-radius:2px; }
+
+  @media (max-width:760px) {
+    .hc-title { max-width:none; right:18px; }
+    .hc-bubble::after { left:1.4em; bottom:-.7em; clip-path:polygon(0 0,100% 0,25% 100%); }
+    .hc-tools button { padding:0; width:48px; height:48px; justify-content:center; }
+    .hc-tools button span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .hc-tools button svg { width:23px; height:23px; }
+  }
+  @media (max-width:760px) { #haircut:not(.compact) .hc-title { font-size:min(15.5vw,92px); max-width:5.2em; } }
+</style>
+</head>
+<body>
+
+<section id="haircut" aria-label="Interactive haircut">
+  <canvas role="img" aria-label="A man with very long ginger hair in a barber's cape. Hold and drag to cut his hair."></canvas>
+  <h1 class="hc-title">Give me a haircut</h1>
+  <p class="hc-bubble" aria-live="polite"></p>
+  <div class="hc-tools" role="toolbar" aria-label="Barber tools">
+    <button data-tool="scissors" aria-pressed="true" title="Scissors">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 21 17M8.5 16.2 21 7"/></svg><span>Scissors</span></button>
+    <button data-tool="clippers" aria-pressed="false" title="Clippers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h10l-1.2 11.2a2 2 0 0 1-2 1.8h-3.600a2 2 0 0 1-2-1.800zM7 9V4M10.300 9V4M13.700 9V4M17 9V4M12 13v3"/></svg><span>Clippers</span></button>
+    <i class="hc-gap"></i>
+    <button data-act="regrow" title="Grow it back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"/></svg><span>Grow it back</span></button>
+    <button data-act="save" title="Save the look">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14"/></svg><span>Save the look</span></button>
+    <button data-act="sound" aria-pressed="true" title="Sound">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg><span>Sound</span></button>
+  </div>
+</section>
+
+<script>
+/* Haircut: one <section>, one <canvas>, no libraries.
+   Everything is drawn in a virtual space: x is centred on 500, y runs 0..1000 and
+   1000 is always the bottom edge of the section. */
+(function (root) {
+  'use strict';
+
+  /* ---------- settings that are safe to change ---------- */
+  const CONFIG = {
+    hair: ['#5b1d10', '#7a2a14', '#97391a', '#b44c20', '#cc632b', '#e38645'], // dark to light
+    skin: '#f3c49f', skinShade: '#dfa27c', blush: '#ea9a7e',
+    cape: '#fff8ea', capeStripe: '#2d5a78',
+    strands: 2300, strandsPhone: 1500,
+    lines: [                       // [share of hair cut, what he says]
+      [0,    'Hold and drag. Just a trim, please.'],
+      [.03,  'Ooh. That was a sound.'],
+      [.14,  'Nice. A little more off the side?'],
+      [.30,  'I can see! Hello.'],
+      [.48,  'Shorter than I had in mind.'],
+      [.66,  'You have done this before, right?'],
+      [.82,  'Is it windy in here?'],
+      [.955, 'Well. Hats exist.']
+    ]
+  };
+
+  const N = 9;                                     // points per strand
+  const canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const bubble = root.querySelector('.hc-bubble'), title = root.querySelector('.hc-title');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = Math.min(innerWidth, innerHeight) < 600;
+  const COUNT = phone ? CONFIG.strandsPhone : CONFIG.strands;
+  const TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
+
+  let seed = 11;                                   // seeded, so he looks the same on each visit
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const rr = (a, b) => a + (b - a) * rnd();
+
+  /* ---------- hair ---------- */
+  const HEAD = { x: 500, y: 478, rx: 152, ry: 196 };
+  const P = new Float32Array(COUNT * N * 2);       // resting shape of every strand
+  const len = new Float32Array(COUNT), f = new Float32Array(COUNT), grow = new Float32Array(COUNT);
+  const sx = new Float32Array(COUNT), sy = new Float32Array(COUNT), vx = new Float32Array(COUNT), vy = new Float32Array(COUNT);
+  const phase = new Float32Array(COUNT), layer = new Uint8Array(COUNT), shade = new Uint8Array(COUNT);
+  const box = new Float32Array(COUNT * 4);
+  let total = 0;
+
+  const hairline = x => { const d = Math.abs(x - HEAD.x) / HEAD.rx; return 366 + 26 * d * d + (d > .8 ? (d - .8) * 520 : 0); };
+
+  for (let i = 0; i < COUNT; i++) {
+    const back = i < COUNT * .34;
+    let x, y, dx, dy, L, g, curl;
+    if (back) {                                    // long hair behind the head
+      const low = rnd() < .34, q = low ? rr(-.12, .2) * Math.PI : 0, a = low ? (rnd() < .5 ? q : Math.PI - q) : rr(-Math.PI * 1.1, Math.PI * .1), k = rr(.76, .95);
+      x = HEAD.x + Math.cos(a) * HEAD.rx * k; y = HEAD.y + Math.sin(a) * HEAD.ry * k;
+      dx = Math.cos(a) * .85 + rr(-.3, .3); dy = Math.sin(a) * .55 + .05;
+      if (low) { dx *= rr(.05, .85); dy = 1; }
+      L = rr(290, 420) - Math.max(0, Math.sin(a)) * 90 - Math.max(0, -Math.sin(a) - .6) * 420; g = rr(2.6, 3.8); curl = rr(9, 20); layer[i] = 0;
+    } else {                                       // everything that grows on the visible scalp
+      let tries = 0;
+      do { const a = rr(-Math.PI, 0), k = Math.sqrt(rr(.12, 1));
+        x = HEAD.x + Math.cos(a) * HEAD.rx * k * 1.0; y = HEAD.y + 4 + Math.sin(a) * HEAD.ry * k;
+      } while (y > hairline(x) && ++tries < 60);
+      const side = (x - HEAD.x) / HEAD.rx, front = clamp(1 - (hairline(x) - y) / 80, 0, 1) * (1 - Math.abs(side) * .55);
+      if (rnd() < front * .95) {                   // fringe, falls over the eyes
+        dx = side * .8 + rr(-.4, .4); dy = rr(-.25, .5); L = rr(120, 200); g = rr(2.6, 3.6); curl = rr(5, 12); layer[i] = 2;
+      } else {
+        dx = side * 1.35 + rr(-.5, .5); dy = -.8 + Math.abs(side) * .6; L = rr(190, 330); g = rr(2.3, 3.4); curl = rr(8, 20); layer[i] = 1;
+      }
+    }
+    let m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+    const step = L / (N - 1), ph = phase[i] = rr(0, TAU), wave = rr(1.4, 2.5);
+    let px = x, py = y, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let k = 0; k < N; k++) {
+      const t = k / (N - 1), c = Math.sin(ph + t * TAU * wave) * curl * Math.min(1, t * 2.5), o = (i * N + k) * 2;
+      const X = px - dy * c, Y = py + dx * c;
+      P[o] = X; P[o + 1] = Y;
+      x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y);
+      dy += g / (N - 1); m = Math.hypot(dx, dy); dx /= m; dy /= m; px += dx * step; py += dy * step;
+    }
+    box.set([x0, y0, x1, y1], i * 4);
+    len[i] = L; total += L; f[i] = 1; grow[i] = 1;
+    shade[i] = clamp(Math.floor((layer[i] ? 1.2 : 0) + Math.pow(rnd(), 1.25) * (layer[i] ? 4.8 : 3)), 0, 5);
+  }
+  // draw order: per layer, dark strands first and light ones on top; two passes give depth
+  const batches = [];
+  for (let l = 0; l < 3; l++) for (let pass = 0; pass < 2; pass++) for (let s = 0; s < 6; s++) {
+    const ids = []; for (let i = pass; i < COUNT; i += 2) if (layer[i] === l && shade[i] === s) ids.push(i);
+    if (ids.length) batches.push({ l, s, ids });
+  }
+
+  /* ---------- clippings ---------- */
+  const falling = [], fallen = [];
+  const capeY = x => { const d = Math.abs(x - 500); return d < 70 ? 792 : 792 + Math.pow((d - 70) / 330, 1.7) * 205; };
+
+  function drop(i, from, to, kx, ky) {             // the piece between `from` and `to` becomes a loose clipping
+    if (falling.length > 520) falling.shift();
+    const n = Math.max(2, Math.min(9, Math.round((to - from) * 9) + 2)), pts = []; let cx = 0, cy = 0;
+    for (let k = 0; k < n; k++) { const p = at(i, lerp(from, to, k / (n - 1))); pts.push(p[0], p[1]); cx += p[0] / n; cy += p[1] / n; }
+    for (let k = 0; k < n; k++) { pts[k * 2] -= cx; pts[k * 2 + 1] -= cy; }
+    const onCape = Math.abs(cx - 500) < 380 && Math.random() < .42;
+    falling.push({ pts, x: cx, y: cy, vx: kx * .16 + (Math.random() - .5) * 90, vy: ky * .08 - Math.random() * 90, r: 0,
+      vr: (Math.random() - .5) * 5, s: shade[i], stop: onCape ? Math.random() * 90 + 6 : -1, floor: 996 - Math.random() * Math.random() * 46, w: Math.random() * TAU });
+  }
+
+  /* ---------- one point on a strand, with sway ---------- */
+  let clock = 0;
+  const tmp = [0, 0];
+  function at(i, t) {
+    const q = clamp(t, 0, 1) * (N - 1), k = Math.min(N - 2, q | 0), u = q - k, o = (i * N + k) * 2, w = t * t;
+    const wind = calm ? 0 : Math.sin(clock * 1.1 + phase[i] * .35 + P[o] * .006) * 7 * w;
+    tmp[0] = lerp(P[o], P[o + 2], u) + sx[i] * w + wind; tmp[1] = lerp(P[o + 1], P[o + 3], u) + sy[i] * w; return tmp;
+  }
+
+  /* ---------- tools ---------- */
+  const tool = { name: 'scissors', x: 800, y: 330, px: 800, py: 330, a: -2.5, open: .5, down: false, seen: false, touch: false, away: false, t: 0 };
+  let cut = 0, line = -1, joy = 0, wince = 0, blink = 0, nextBlink = 2;
+
+  const BLADE = [18, -6, -30, -54];                // where the blades cut, measured from the cursor along the scissors
+  function segDist(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? clamp(((px - ax) * dx + (py - ay) * dy) / l, 0, 1) : 0;
+    return Math.hypot(px - ax - dx * t, py - ay - dy * t);
+  }
+  const onFace = (x, y) => { const a = (x - HEAD.x) / (HEAD.rx - 6), b = (y - HEAD.y) / (HEAD.ry - 6); return a * a + b * b < 1; };
+
+  function trim(ax, ay, bx, by) {
+    const shave = tool.name === 'clippers', R = shave ? 36 : 15, min = shave ? .035 : .1;
+    const reach = shave ? [0] : BLADE, ca = Math.cos(tool.a), sa = Math.sin(tool.a), pad = R + 40 + (shave ? 0 : 70);
+    const x0 = Math.min(ax, bx) - pad, x1 = Math.max(ax, bx) + pad, y0 = Math.min(ay, by) - pad, y1 = Math.max(ay, by) + pad;
+    const hit = (x, y) => { for (const o of reach) if (segDist(x, y, ax + ca * o, ay + sa * o, bx + ca * o, by + sa * o) < R) return true; return false; };
+    const kx = (bx - ax) * 60, ky = (by - ay) * 60; let n = 0;
+    for (let i = 0; i < COUNT; i++) {
+      const b = i * 4;
+      if (f[i] <= min + .015 || box[b] > x1 || box[b + 2] < x0 || box[b + 1] > y1 || box[b + 3] < y0) continue;
+      const steps = Math.ceil(f[i] * (N - 1) * 2);
+      for (let k = 0; k <= steps; k++) {
+        const t = f[i] * k / steps, p = at(i, t);
+        if (layer[i] === 0 && onFace(p[0], p[1])) continue;            // hidden behind the head
+        if (hit(p[0], p[1])) {
+          const nf = Math.max(min * (.8 + Math.random() * .5), t);
+          if (nf < f[i] - .012) { drop(i, nf, f[i], kx, ky); f[i] = grow[i] = nf; vx[i] += kx * .1; vy[i] -= 60; n++; }
+          break;
+        }
+      }
+    }
+    return n;
+  }
+
+  /* ---------- sound, made in the browser: no audio files ---------- */
+  let ac, buzz, noise, sound = true;
+  function audio() {
+    if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A();
+      noise = ac.createBuffer(1, ac.sampleRate * .2, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const o = ac.createOscillator(), o2 = ac.createOscillator(), lp = ac.createBiquadFilter(); buzz = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 118; o2.type = 'square'; o2.frequency.value = 59; lp.type = 'lowpass'; lp.frequency.value = 900; buzz.gain.value = 0;
+      o.connect(lp); o2.connect(lp); lp.connect(buzz).connect(ac.destination); o.start(); o2.start(); }
+    if (ac.state === 'suspended') ac.resume();
+  }
+  function snip(vol) {
+    if (!ac || !sound) return;
+    [0, .055].forEach((d, k) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime + d;
+      s.buffer = noise; b.type = 'bandpass'; b.frequency.value = k ? 6200 : 3600; b.Q.value = 1.6;
+      g.gain.setValueAtTime(vol * (k ? 1 : .6), t); g.gain.exponentialRampToValueAtTime(.0008, t + .06); s.connect(b).connect(g).connect(ac.destination); s.start(t); s.stop(t + .08); });
+  }
+
+  /* ---------- size ---------- */
+  let W = 0, H = 0, dpr = 1, S = 1, ox = 0, oy = 0, cap = phone ? 1.75 : 2;
+  const pile = document.createElement('canvas'), pctx = pile.getContext('2d');
+  function resize() {
+    const r = root.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, cap);
+    canvas.width = pile.width = Math.round(W * dpr); canvas.height = pile.height = Math.round(H * dpr);
+    const narrow = W <= 760, foot = narrow ? 34 : 0;
+    S = Math.min(W / (narrow ? 740 : 900), (H - foot) / (narrow ? 1000 : 940)); ox = W / 2 - 500 * S; oy = H - 1000 * S;
+    if (narrow) oy = Math.min(oy, Math.max(H - 1000 * S, 0));
+    pctx.setTransform(S * dpr, 0, 0, S * dpr, ox * dpr, oy * dpr); pctx.lineCap = 'round'; fallen.forEach(bake);
+    root.classList.remove('compact');
+    if (narrow) {                                  // big title if there is room above the hair, one line if not
+      const want = oy + 60 * S - 40, under = () => title.offsetTop + title.offsetHeight + 12;
+      if (under() > want) root.classList.add('compact');
+      bubble.style.left = '18px'; bubble.style.top = Math.max(under(), want) + 'px';
+    }
+    else { bubble.style.left = Math.min(ox + 850 * S, W - 300) + 'px'; bubble.style.top = Math.max(24, oy + 520 * S) + 'px'; }
+  }
+  function strokePiece(c, p) {
+    const q = p.pts, co = Math.cos(p.r), si = Math.sin(p.r); let X = 0, Y = 0; c.beginPath();
+    for (let k = 0; k < q.length; k += 2) {
+      const x = p.x + q[k] * co - q[k + 1] * si, y = p.y + (q[k] * si + q[k + 1] * co) * (p.flat || 1);
+      if (!k) c.moveTo(x, y); else if (k === q.length - 2) c.quadraticCurveTo(X, Y, x, y); else c.quadraticCurveTo(X, Y, (X + x) / 2, (Y + y) / 2);
+      X = x; Y = y;
+    }
+    c.strokeStyle = CONFIG.hair[p.s]; c.lineWidth = phone ? 5 : 4.1; c.lineJoin = 'round'; c.stroke();
+  }
+  const bake = p => strokePiece(pctx, p);
+
+  /* ---------- simulation ---------- */
+  let sweep = 0, snipT = 0;
+  function step(dt) {
+    clock += dt; tool.t += dt;
+    const dx = tool.x - tool.px, dy = tool.y - tool.py, speed = Math.hypot(dx, dy) / dt;
+    if (!tool.seen) { tool.x = 812 + Math.sin(clock * 1.3) * 12; tool.y = 330 + Math.cos(clock * 1.7) * 14; }
+
+    // a steady hand: tips up, leaning towards the head; the lean follows the cursor and never spins round
+    const lean = -Math.PI / 2 - clamp((tool.x - 500) / 300, -1, 1) * .95;
+    tool.a = lerp(tool.a, lean, Math.min(1, dt * 14));
+
+    let n = 0;
+    if (tool.down) n = trim(tool.px, tool.py, tool.x, tool.y);
+    if (tool.name === 'scissors') {
+      const target = tool.down ? .5 + .5 * Math.sin(tool.t * 42) : .62; tool.open = lerp(tool.open, target, tool.down ? .8 : .15);
+      snipT -= dt; if (tool.down && snipT <= 0 && (n || snipT < -.16)) { snip(n ? .26 : .09); snipT = .15; }
+    }
+    if (buzz) buzz.gain.setTargetAtTime(sound && tool.down && tool.name === 'clippers' ? (n ? .05 : .034) : 0, ac.currentTime, .025);
+
+    // strands: a damped spring each, pushed by the moving hand
+    const near = tool.seen && speed > 30, push = clamp(speed / 900, 0, 1);
+    let kept = 0;
+    for (let i = 0; i < COUNT; i++) {
+      if (f[i] < grow[i]) f[i] = Math.min(grow[i], f[i] + dt * (.35 + (phase[i] / TAU) * .5));
+      kept += len[i] * f[i];
+      if (near) { const p = at(i, f[i] * .8), ex = p[0] - tool.x, ey = p[1] - tool.y, d2 = ex * ex + ey * ey;
+        if (d2 < 9000) { const k = (1 - d2 / 9000) * push * 1500 * dt; vx[i] += (dx > 0 ? k : -k) * Math.min(1, Math.abs(dx) / 3); vy[i] += (dy > 0 ? k : -k) * .5 * Math.min(1, Math.abs(dy) / 3); } }
+      vx[i] += (-sx[i] * 85 - vx[i] * 7) * dt; vy[i] += (-sy[i] * 85 - vy[i] * 7) * dt; sx[i] += vx[i] * dt; sy[i] += vy[i] * dt;
+    }
+    cut = 1 - kept / total;
+
+    for (let i = falling.length - 1; i >= 0; i--) {
+      const p = falling[i]; p.vy += 900 * dt; const drag = Math.exp(-dt * 1.9); p.vx *= drag; p.vy *= drag;
+      p.x += (p.vx + Math.sin(clock * 5 + p.w) * 26) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+      const land = p.stop >= 0 ? capeY(p.x) + p.stop : p.floor;
+      if (p.y > land) { p.y = Math.min(land, 996); p.flat = p.stop >= 0 ? .75 : .38; falling.splice(i, 1); fallen.push(p); bake(p); if (fallen.length > 5000) fallen.splice(0, 1500); }
+    }
+    if (sweep > 0) { sweep -= dt; if (sweep <= 0) { fallen.length = 0; pctx.save(); pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.clearRect(0, 0, pile.width, pile.height); pctx.restore(); } }
+
+    // face
+    nextBlink -= dt; if (nextBlink < 0) { blink = 1; nextBlink = 1.8 + Math.random() * 3.5; } blink = Math.max(0, blink - dt * 7);
+    const eye = Math.min(Math.hypot(tool.x - 440, tool.y - 492), Math.hypot(tool.x - 560, tool.y - 492));
+    wince = lerp(wince, tool.down && eye < 105 ? 1 : 0, Math.min(1, dt * 14));
+    joy = lerp(joy, cut, Math.min(1, dt * 3));
+    let l = 0; CONFIG.lines.forEach((r, k) => { if (cut >= r[0]) l = k; });
+    if (l !== line) { line = l; bubble.textContent = CONFIG.lines[l][1]; bubble.classList.remove('pop'); void bubble.offsetWidth; if (!calm) bubble.classList.add('pop'); }
+    tool.px = tool.x; tool.py = tool.y;
+  }
+
+  /* ---------- drawing ---------- */
+  const E = (x, y, a, b, r) => { ctx.beginPath(); ctx.ellipse(x, y, a, b, r || 0, 0, TAU); };
+  function hair(l) {
+    ctx.lineCap = 'butt'; ctx.lineJoin = 'round'; ctx.lineWidth = phone ? 5 : 4.1;
+    for (const b of batches) {
+      if (b.l !== l) continue; ctx.strokeStyle = CONFIG.hair[b.s]; ctx.beginPath();
+      for (const i of b.ids) {
+        const e = f[i] * (N - 1), full = Math.floor(e + 1e-4), n = Math.max(1, Math.ceil(e - 1e-4));
+        let p = at(i, 0), X = p[0], Y = p[1]; ctx.moveTo(X, Y);
+        for (let k = 1; k <= n; k++) {
+          p = at(i, k <= full ? k / (N - 1) : f[i]); const x = p[0], y = p[1];
+          if (k === n) ctx.quadraticCurveTo(X, Y, x, y); else ctx.quadraticCurveTo(X, Y, (X + x) / 2, (Y + y) / 2);
+          X = x; Y = y;
+        }
+      }
+      ctx.stroke();
+    }
+  }
+
+  function cape() {
+    ctx.save(); ctx.beginPath(); ctx.moveTo(424, 770); ctx.bezierCurveTo(300, 800, 150, 850, 96, 1060); ctx.lineTo(904, 1060); ctx.bezierCurveTo(850, 850, 700, 800, 576, 770); ctx.closePath();
+    ctx.fillStyle = CONFIG.cape; ctx.fill(); ctx.clip(); ctx.strokeStyle = CONFIG.capeStripe; ctx.lineWidth = 9;
+    for (let k = -7; k <= 7; k++) { ctx.beginPath(); ctx.moveTo(500 + k * 17, 760); ctx.quadraticCurveTo(500 + k * 46, 850, 500 + k * 60, 1070); ctx.stroke(); }
+    ctx.restore();
+  }
+  function neck() {
+    ctx.fillStyle = CONFIG.skinShade; ctx.beginPath(); ctx.moveTo(432, 620); ctx.lineTo(428, 778); ctx.quadraticCurveTo(500, 822, 572, 778); ctx.lineTo(568, 620); ctx.fill();
+    ctx.strokeStyle = CONFIG.capeStripe; ctx.lineWidth = 24; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(424, 772); ctx.quadraticCurveTo(500, 822, 576, 772); ctx.stroke();
+  }
+  function head() {
+    ctx.fillStyle = CONFIG.skinShade; E(347, 508, 25, 40, -.12); ctx.fill(); E(653, 508, 25, 40, .12); ctx.fill();
+    ctx.fillStyle = CONFIG.skin; ctx.beginPath(); ctx.moveTo(348, 478); ctx.bezierCurveTo(348, 340, 410, 282, 500, 282); ctx.bezierCurveTo(590, 282, 652, 340, 652, 478);
+    ctx.bezierCurveTo(652, 590, 604, 690, 500, 690); ctx.bezierCurveTo(396, 690, 348, 590, 348, 478); ctx.fill();
+    ctx.globalAlpha = .55; ctx.fillStyle = CONFIG.blush; E(402, 572, 30, 19); ctx.fill(); E(598, 572, 30, 19); ctx.fill();
+    ctx.globalAlpha = .5; ctx.fillStyle = '#b5663f'; [[384, 556], [402, 549], [417, 560], [583, 558], [600, 549], [617, 557], [395, 566], [606, 566]].forEach(p => { E(p[0], p[1], 2.6, 2.6); ctx.fill(); }); ctx.globalAlpha = 1;
+  }
+  function face() {
+    const shock = clamp((joy - .6) / .3, 0, 1), happy = clamp(joy / .3, 0, 1) * (1 - shock);
+    const lid = Math.max(wince, blink > 0 ? Math.sin(Math.min(1, blink) * Math.PI) : 0);
+    for (const ex of [440, 560]) {
+      const dx = tool.x - ex, dy = tool.y - 492, d = Math.hypot(dx, dy) || 1, m = Math.min(9, d / 14), open = 1 - lid;
+      if (open > .12) { ctx.fillStyle = '#fffdf6'; E(ex, 492, 25, (24 + shock * 5) * open); ctx.fill(); ctx.save(); ctx.clip();
+        ctx.fillStyle = '#17313b'; E(ex + dx / d * m, 492 + dy / d * m, 12.5 - shock * 3, 12.5 - shock * 3); ctx.fill(); ctx.fillStyle = '#fff'; E(ex + dx / d * m + 4, 487 + dy / d * m, 3.6, 3.6); ctx.fill(); ctx.restore();
+      } else { ctx.strokeStyle = '#17313b'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ex - 22, 494); ctx.quadraticCurveTo(ex, 494 + (wince > .5 ? -9 : 9), ex + 22, 494); ctx.stroke(); }
+      const s = ex < 500 ? -1 : 1, up = shock * 15 + happy * 4 - wince * 12;          // brows
+      ctx.strokeStyle = CONFIG.hair[1]; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ex - s * 25, 452 - up - shock * 6 + wince * 5); ctx.quadraticCurveTo(ex, 437 - up, ex + s * 27, 453 - up + shock * 5); ctx.stroke();
+    }
+    ctx.strokeStyle = CONFIG.skinShade; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(497, 505); ctx.quadraticCurveTo(476, 560, 488, 567); ctx.quadraticCurveTo(502, 575, 517, 565); ctx.stroke();
+    if (shock > .45) { ctx.fillStyle = '#7b2a22'; E(500, 628, 15 + shock * 8, 9 + shock * 14); ctx.fill(); ctx.fillStyle = '#e2705f'; E(500, 628 + shock * 14, 12, 6); ctx.fill(); }
+    else { const w = 34 + happy * 20, c = 6 + happy * 34; ctx.beginPath(); ctx.moveTo(500 - w, 618 - happy * 3); ctx.quadraticCurveTo(500, 618 + c, 500 + w, 618 - happy * 3);
+      if (happy > .55) { ctx.closePath(); ctx.fillStyle = '#7b2a22'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = '#fffdf6'; ctx.fillRect(430, 606, 140, 16); ctx.restore(); }
+      else { ctx.strokeStyle = '#7b2a22'; ctx.lineWidth = 8; ctx.stroke(); } }
+  }
+
+  function scissors() {
+    const ink = '#17313b', o = .035 + tool.open * .25;
+    ctx.save(); ctx.translate(tool.x, tool.y); ctx.rotate(tool.a); ctx.scale(.95, .95); ctx.translate(-98, 0);   // the cursor sits between the tips
+    ctx.lineJoin = ctx.lineCap = 'round';
+    for (const s of [-1, 1]) {                       // two crossed halves: a blade on one side, its ring on the other
+      ctx.save(); ctx.rotate(o * s);
+      const shank = () => { ctx.beginPath(); ctx.moveTo(-4, 0); ctx.bezierCurveTo(-30, -2 * s, -44, -14 * s, -66, -20 * s); };
+      const ring = () => { ctx.beginPath(); ctx.ellipse(-90, -30 * s, 25, 20, .3 * s, 0, TAU); };
+      ctx.strokeStyle = ink; ctx.lineWidth = 17; shank(); ctx.stroke(); ctx.lineWidth = 16; ring(); ctx.stroke();
+      ctx.strokeStyle = '#d8412f'; ctx.lineWidth = 9.5; shank(); ctx.stroke(); ctx.lineWidth = 8.5; ring(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-10, -5 * s); ctx.lineTo(116, -1 * s); ctx.quadraticCurveTo(70, 13 * s, 14, 12 * s); ctx.quadraticCurveTo(-8, 11 * s, -10, -5 * s); ctx.closePath();
+      ctx.fillStyle = s > 0 ? '#f4f8f9' : '#cfdadd'; ctx.strokeStyle = ink; ctx.lineWidth = 3.8; ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = s > 0 ? '#b9c8cc' : '#eef4f5'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(20, 5.5 * s); ctx.quadraticCurveTo(58, 6 * s, 88, 2.500 * s); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.fillStyle = ink; E(2, 0, 6.5, 6.5); ctx.fill(); ctx.fillStyle = '#f4f8f9'; E(2, 0, 2.6, 2.6); ctx.fill(); ctx.restore();
+  }
+  function clippers() {
+    const j = tool.down ? Math.sin(tool.t * 190) * 1.6 : 0; ctx.save(); ctx.translate(tool.x + j, tool.y); ctx.rotate(clamp((tool.x - 500) / 520, -.6, .6));
+    ctx.lineJoin = 'round'; ctx.strokeStyle = '#17313b'; ctx.lineWidth = 4; ctx.fillStyle = '#f7fafb'; ctx.beginPath();
+    for (let k = -4; k <= 4; k++) { const x = k * 8.200; ctx.rect(x - 2.700 + j, -22, 5.400, 26); } ctx.stroke(); ctx.fill();
+    ctx.fillStyle = '#dfe7ea'; ctx.beginPath(); ctx.roundRect(-41, 0, 82, 20, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#d8412f'; ctx.beginPath(); ctx.moveTo(-37, 20); ctx.lineTo(37, 20); ctx.quadraticCurveTo(28, 90, 31, 168); ctx.quadraticCurveTo(0, 190, -31, 168); ctx.quadraticCurveTo(-28, 90, -37, 20); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff8ea'; ctx.beginPath(); ctx.roundRect(-9, 62, 18, 40, 9); ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+
+  function draw(withTool) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(S * dpr, 0, 0, S * dpr, ox * dpr, oy * dpr);
+    ctx.fillStyle = '#bde7d9'; E(500, 500, 420, 420); ctx.fill();
+    hair(0); cape(); neck(); head(); face(); hair(1); hair(2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = sweep > 0 ? sweep / .5 : 1; ctx.drawImage(pile, 0, 0); ctx.globalAlpha = 1;
+    ctx.setTransform(S * dpr, 0, 0, S * dpr, ox * dpr, oy * dpr); ctx.lineCap = 'round'; for (const p of falling) strokePiece(ctx, p);
+    if (withTool && !tool.away && (!tool.touch || tool.down || !tool.seen)) tool.name === 'scissors' ? scissors() : clippers();
+  }
+
+  /* ---------- loop, paused when off screen; sharpness drops a step if the device is slow ---------- */
+  let last = 0, running = false, slow = 0, frames = -60, strikes = 0;
+  function frame(now) {
+    if (!running) return; requestAnimationFrame(frame);
+    const raw = (now - last) / 1000; last = now; const dt = clamp(raw, .001, .034);
+    step(dt); draw(true);
+    if (raw < .2 && ++frames > 0) { slow += raw; if (frames === 60) { strikes = slow / 60 > .027 ? strikes + 1 : 0; if (strikes > 1 && cap > 1.25) { cap = Math.max(1.25, cap - .35); strikes = 0; resize(); } slow = frames = 0; } }
+  }
+  function run(on) { if (on && !running) { running = true; last = performance.now(); frames = -60; slow = 0; requestAnimationFrame(frame); } else if (!on) { running = false; tool.down = false; if (buzz) buzz.gain.value = 0; } }
+  new IntersectionObserver(e => run(e[0].isIntersecting && !document.hidden)).observe(root);
+  document.addEventListener('visibilitychange', () => run(!document.hidden));
+
+  /* ---------- input ---------- */
+  function move(e, jump) {
+    const r = canvas.getBoundingClientRect(); tool.touch = e.pointerType === 'touch';
+    tool.x = (e.clientX - r.left - ox) / S; tool.y = (e.clientY - r.top - oy - (tool.touch ? 54 : 0)) / S;   // stay visible above the finger
+    if (jump || !tool.seen) { tool.px = tool.x; tool.py = tool.y; } tool.seen = true; tool.away = false;
+  }
+  canvas.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (_) {} move(e, true); tool.down = true; tool.t = 0; snipT = 0; audio(); });
+  canvas.addEventListener('pointermove', e => move(e));
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => canvas.addEventListener(t, () => { tool.down = false; }));
+  canvas.addEventListener('pointerleave', () => { if (!tool.down) tool.away = true; });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+  root.querySelector('.hc-tools').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tool) { tool.name = b.dataset.tool; root.querySelectorAll('[data-tool]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+    if (b.dataset.act === 'regrow') { grow.fill(1); if (fallen.length) sweep = .5; }
+    if (b.dataset.act === 'sound') { sound = !sound; b.setAttribute('aria-pressed', sound); }
+    if (b.dataset.act === 'save') { draw(false); canvas.toBlob(blob => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-haircut.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }); }
+  });
+
+  new ResizeObserver(resize).observe(root); resize(); if (document.fonts) document.fonts.ready.then(resize);
+  if (/^(localhost|127\.)/.test(location.hostname)) root.debug = { step, draw, tool, get cut() { return cut; }, get cap() { return cap; }, falling, fallen };
+})(document.getElementById('haircut'));
+</script>
+</body>
+</html>
